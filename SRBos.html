@@ -276,6 +276,70 @@ details[open] summary{margin-bottom:6px}
 #side::-webkit-scrollbar{width:0}
 @media print{#side,.mtop,#bulk,.noprint{display:none!important}#app{display:block}}
 </style>
+
+<style id="qlive-skin">
+:root{--r:22px}
+[data-theme=light]{--bg:#f2f8f4}
+.card,.kpi{border-color:transparent;box-shadow:0 10px 28px -18px rgba(12,45,34,.35)}
+[data-theme=dark] .card,[data-theme=dark] .kpi{border-color:var(--line)}
+.kpi:before{display:none}
+.btn{border-radius:999px}.btn.xs,.btn.sm{border-radius:999px}
+.in,.fld input,.fld select,.fld textarea,.search{border-radius:14px}
+.top{position:relative;display:block;overflow:hidden;color:#fff;border-radius:28px;padding:22px 26px 24px;margin-bottom:16px;
+ background:radial-gradient(70% 90% at 92% 80%,rgba(145,221,181,.55),transparent 70%),linear-gradient(200deg,#29a87a -20%,#145c43 42%,#061f18)}
+.top .waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.waves .w1{fill:#91ddb5;opacity:.14}.waves .w2{fill:#061f18;opacity:.34}.waves .ln{fill:none;stroke:#e7f7d4;stroke-width:.7;opacity:.28;vector-effect:non-scaling-stroke}
+.top>div{position:relative}
+.qbar{display:none}
+.qmain{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top .crumb{display:flex;align-items:center;gap:7px;color:#d5ece1;text-transform:none;letter-spacing:0;font-size:14px}
+.top .crumb svg{width:17px;height:17px}
+.top h1{font-size:34px}
+.qglass{display:grid;place-items:center;flex:none;width:68px;height:68px;border-radius:21px;transform:rotate(6deg);background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.qglass svg{width:34px;height:34px}
+.qextra{margin-top:12px}.qextra:empty{display:none}
+.top .mut{color:#d5ece1}
+.top .search{background:#fff;border-color:#fff;color:#10201a;flex:1;max-width:420px}
+.top .search input{color:#10201a}
+.top .btn.g{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);background:rgba(0,0,0,.18)}
+.top .btn:not(.g){background:#fff;color:#0f3d2f}
+.top .tabs{background:rgba(0,0,0,.25)}.top .tabs button{color:#d5ece1}.top .tabs button.on{background:#fff;color:#0f3d2f}
+#side{background:radial-gradient(120% 40% at 0 100%,rgba(41,168,122,.38),transparent 70%),linear-gradient(185deg,#12402f,#061f18)}
+#login{background:radial-gradient(900px 500px at 85% 0,rgba(145,221,181,.35),transparent 60%),linear-gradient(200deg,#1f7a58,#061f18 70%)}
+#login .lfoot,#login .lfoot button{color:#d5ece1}
+#login .ltrack{background:var(--paper);border-radius:22px;padding:10px}
+#qbar,#qmenu{display:none}
+
+@media (max-width:900px){
+ .mtop{display:none}
+ #main{padding:0 12px calc(108px + env(safe-area-inset-bottom))}
+ .top{margin:0 -12px 16px;border-radius:0 0 34px 34px;padding:calc(12px + env(safe-area-inset-top)) 18px 24px}
+ .qbar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+ .qbar b{flex:1;font-size:15px}.qbar .seal{width:38px;height:38px;border:1px solid rgba(255,255,255,.3)}
+ .qsync{background:rgba(255,255,255,.14);box-shadow:none;color:#fff}
+ .qround{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
+ .qround svg{width:21px;height:21px}
+ .top .search{max-width:none}
+ #qbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:35;justify-content:space-around;padding:6px;border-radius:28px;background:var(--paper);box-shadow:0 8px 28px rgba(6,31,24,.2)}
+ #qbar button{position:relative;display:grid;justify-items:center;gap:2px;min-width:60px;padding:6px 4px;border:0;background:none;border-radius:18px;font-size:11px;font-weight:600;color:var(--ink3)}
+ #qbar button.on{background:var(--accbg);color:var(--acc)}
+ #qbar svg{width:23px;height:23px}
+ #qbar em{position:absolute;top:0;right:6px;font:600 10px var(--fm);font-style:normal;background:#145c43;color:#fff;border-radius:99px;padding:1px 5px}
+ #qmenu.on{display:block;position:fixed;inset:0;z-index:34;overflow:auto;background:var(--bg);padding:calc(16px + env(safe-area-inset-top)) 12px 120px}
+ .qboard{border-radius:30px;padding:12px 10px 22px;background:linear-gradient(170deg,#1c5b43,#061f18);color:#fff}
+ #qmenu h2{font:800 30px var(--fd);margin:0 8px 14px}
+ .qseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(0,0,0,.25);border-radius:18px;padding:4px}
+ .qseg button{border:0;background:none;color:#d9e9e2;font-weight:700;padding:11px 0;border-radius:14px}
+ .qseg button.on{background:#f4f8f6;color:#061f18}
+ .qtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:18px}
+ .qtile{display:grid;justify-items:center;align-content:start;gap:8px;border:0;background:none;color:#fff;font-size:13px;font-weight:600}
+ .qtile span{display:grid;place-items:center;width:72px;height:72px;border-radius:22px;color:var(--c);background:linear-gradient(155deg,#fff,color-mix(in srgb,var(--c) 22%,#e9f1ee));box-shadow:inset 0 2px 3px #fff,0 8px 18px rgba(0,0,0,.25)}
+ .qtile svg{width:32px;height:32px}
+ #bulk{bottom:calc(88px + env(safe-area-inset-bottom))}
+ #toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media print{#qbar,#qmenu{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -706,7 +770,7 @@ var CLS_NAMES={1:"一类 · Мебель, посуда, ткань, хозтов
   4:"四类 · Мото, косметика, аксессуары, часы",5:"小百 · Мелочь, мелкий хозтовар",6:"服装 · Одежда, обувь"};
 var DEF_CFG={
   pref:"SRB",usd:87.5,
-  mkK:0.05,mkM:5,          // наценка для своих клиентов: $/кг и $/м³ поверх цены из счёта
+  mkK:0,mkM:0,          // наценка для своих клиентов: $/кг и $/м³ поверх цены из счёта
   agK:0.05,                // старые файлы агентов без «агентской цены»: ваш доход $/кг
   cats:[ // себестоимость: класс → [[плотность от, $/кг]…], m3 — $/м³ для лёгкого груза
     {n:1,t:[[700,0.60],[400,0.70],[300,0.75],[200,0.85],[160,0.90],[140,0.95],[100,1.00]],m3:105},
@@ -725,11 +789,12 @@ function blank(){return {cfg:JSON.parse(JSON.stringify(DEF_CFG)),clients:[],carg
 function load(){
   try{S=JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){S=null}
   if(!S||!S.cfg)S=blank();
+  if(!S.cfg.noMk){S.cfg.mkK=0;S.cfg.mkM=0;S.cfg.noMk=1}
   var b=blank();
   Object.keys(b).forEach(function(k){if(S[k]==null)S[k]=b[k]});
   Object.keys(DEF_CFG).forEach(function(k){if(S.cfg[k]==null)S.cfg[k]=JSON.parse(JSON.stringify(DEF_CFG[k]))});
   [1,2,3,4,5,6].forEach(function(n){if(!S.cfg.cats.some(function(c){return +c.n===n}))S.cfg.cats.push(JSON.parse(JSON.stringify(DEF_CFG.cats[n-1])))});
-  if(!S.gs.url||GS_OLD.some(function(o){return S.gs.url.indexOf(o)>-1}))S.gs.url=GS_DEFAULT;
+  if(!S.gs.url||GS_OLD.some(function(o){return S.gs.url.indexOf(o)>-1})){S.gs.url=GS_DEFAULT;S.gs.token="";S.sync={at:"",keys:{}}}
 }
 var SAVE_T=null;
 function save(noSync){
@@ -869,8 +934,8 @@ function whoOf(c){return c._ag&&(c.sub||c.subName)?((c.sub||"")+(c.subName&&c.su
 /* ================= GOOGLE ТАБЛИЦА =================
    Тот же скрипт (протокол 3). Чтение и запись по полям: побеждает более свежая правка каждого поля.
    Удаления: помним, какие строки видели в таблице при прошлой синхронизации. */
-var GS_DEFAULT="https://script.google.com/macros/s/AKfycbx55i5WPOfbKD6mZKsyOnznRoREEpdSLSkUm-atU-z3irIq3O_WnefaCdtOQcyGqdqK2w/exec";
-var GS_OLD=["AKfycbx6Cm17AAo_RJe7FgqCZPsJo0c089Fh8cWWEDDpQmiKJUqoKix33ifeoEqCs8SHw5QzPw","AKfycbxid2HfxEsQes4CWOzUM2gaoTJUWmz-sAURIREBCQyBH4QeAVYX593fnflKdUe3y_Aqvw","AKfycbw2NYWmQr66kSZZboterH6jLCT_QEjE2PR8mfosFXklGSX_xjnR7ewW72dDxPKXUxv4-A",
+var GS_DEFAULT="https://script.google.com/macros/s/AKfycbzqRvdsJ7rYD80Op08PArUy3wzXI6rcMStpC_kkuZm_P650Vj05nMN3vEWd0udjXZcm0Q/exec";
+var GS_OLD=["AKfycbx55i5WPOfbKD6mZKsyOnznRoREEpdSLSkUm-atU-z3irIq3O_WnefaCdtOQcyGqdqK2w","AKfycbwohK40hw8zLbDVuRUm_OVkL1T-fv19gF5ArrPcS7iwJbie3sQ4QdsmyFyd0AIsdg1TOA","AKfycbz3VJjT8KSW2yke1hc2gHqno2fHkvi6EWS9unkZLuEBcodpWMikVJYWwfX351n8D4Al_g","AKfycbx6Cm17AAo_RJe7FgqCZPsJo0c089Fh8cWWEDDpQmiKJUqoKix33ifeoEqCs8SHw5QzPw","AKfycbxid2HfxEsQes4CWOzUM2gaoTJUWmz-sAURIREBCQyBH4QeAVYX593fnflKdUe3y_Aqvw","AKfycbw2NYWmQr66kSZZboterH6jLCT_QEjE2PR8mfosFXklGSX_xjnR7ewW72dDxPKXUxv4-A",
   "AKfycbwlsa58l30NI5Qe7Fyrv6jJ94XwJQxNGIvcps1olImX0JmHUEzt2x1VnUZlBDvboMc9Uw","AKfycbzOW5dPUzqgmZ2vlD4m8S84Vr0OXCcKa_TVWG1vfTmGlCtRMYpfnZk9C9OKnvmY0tFf1g"];
 var PROTO=3;
 var FIELDS={
@@ -1039,7 +1104,7 @@ function readBook(buf,name){
   var u=new Uint8Array(buf),txt=/\.(csv|tsv|txt)$/i.test(name||"");
   if(!txt){try{return XLSX.read(u,{type:"array",cellFormula:true,cellDates:false})}catch(e){}}
   var t;try{t=new TextDecoder("utf-8",{fatal:true}).decode(u)}catch(e){t=new TextDecoder("windows-1251").decode(u)}
-  t=t.replace(/^﻿/,"");
+  t=t.replace(/^/,"");
   var first=t.split(/\r?\n/)[0]||"",sep=[";","\t",","].sort(function(a,b){return first.split(b).length-first.split(a).length})[0];
   var rows=t.split(/\r?\n/).map(function(l){return l.split(sep).map(function(x){x=x.replace(/^"|"$/g,"").trim();return x!==""&&/^-?\d+([.,]\d+)?$/.test(x)?numX(x):x})});
   var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),String(name||"Лист").replace(/\.[^.]+$/,"").slice(0,28)||"Лист");
@@ -1224,7 +1289,7 @@ function enter(u,extra){
 }
 async function login(){
   var u=$("lgUser").value.trim(),p=$("lgPass").value;
-  if($("lgUrl").value.trim()&&$("lgUrl").value.trim()!==S.gs.url){S.gs.url=$("lgUrl").value.trim();save(true)}
+  if($("lgUrl").value.trim()&&$("lgUrl").value.trim()!==S.gs.url){S.gs.url=$("lgUrl").value.trim();S.gs.token="";S.sync={at:"",keys:{}};save(true)}
   if(!u||!p)return lgErr(LG_MODE==="cab"?"Введите код и PIN":"Введите логин и пароль");
   $("lgGo").disabled=true;lgErr("");
   try{if(LG_MODE==="cab")await cabLogin(u,p);else await staffLogin(u,p)}
@@ -1317,7 +1382,11 @@ function go(id){
   if(id!=="cargo")$("bulk").classList.remove("on");
 }
 function head(id,extra){var P=PAGES[id];
-  return '<div class="top"><div><div class="crumb">'+esc(P.c)+'</div><h1>'+esc(P.t)+'</h1></div><div class="row r">'+(extra||"")+'</div></div>'}
+  var g=ICON.dash;NAV.forEach(function(n){n.items.forEach(function(x){if(x[0]===id)g=x[2]})});
+  return '<div class="top">'+QWAVES+'<div class="qbar"><div class="seal">SRB</div><b>SRB CARGO</b><span class="chip synchip qsync"><i></i><span></span></span><button class="qround" data-qside aria-label="Меню">'+ic("gear")+'</button></div>'+
+    '<div class="qmain"><div><div class="crumb">'+ic(ICON[g]?g:"dash")+esc(P.c)+'</div><h1>'+esc(P.t)+'</h1></div><span class="qglass">'+ic(ICON[g]?g:"dash")+'</span></div>'+
+    '<div class="row qextra">'+(extra||"")+'</div></div>'}
+var QWAVES='<svg class="waves" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 165C60 155 100 66 165 70s80 76 140 62 60-44 95-50V220H0z"/><path class="w2" d="M0 185c80-10 130-60 200-44s110 20 200-34V220H0z"/><path class="ln" d="M0 172C90 132 190 204 400 80M0 178C90 141 190 201 400 92M0 184C90 150 190 198 400 104M0 190C90 159 190 195 400 116"/></svg>';
 function renderPage(id){
   var el=$("p_"+id);if(!el)return;
   calc();
@@ -2142,7 +2211,7 @@ page("settings","Настройки","算","Ещё",function(el){
   if($("gsTok"))$("gsTok").onclick=function(){modal('<h3>Главный токен</h3><div class="mut" style="margin:6px 0 12px">В Google Таблице: меню «SRB CARGO» → «Показать ссылку и токен».</div><div class="fld"><input id="tk" placeholder="srb-…"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn g" onclick="closeModal()">Отмена</button><button class="btn pri" id="tkOk">Подключить</button></div>',ok);
     $("tkOk").onclick=ok;function ok(){var t=$("tk").value.trim();if(!t)return;S.gs.token=t;ME.master=true;save(true);closeModal();sync(false)}};
   if($("gsUrl"))$("gsUrl").onclick=function(){modal('<h3>Ссылка на скрипт</h3><div class="fld" style="margin-top:12px"><input id="gu" value="'+esc(S.gs.url)+'"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn g" onclick="closeModal()">Отмена</button><button class="btn pri" id="guOk">Сохранить</button></div>',ok);
-    $("guOk").onclick=ok;function ok(){S.gs.url=$("gu").value.trim();save(true);closeModal();renderPage("settings");sync(false)}};
+    $("guOk").onclick=ok;function ok(){if(S.gs.url!==$("gu").value.trim()){S.sync={at:"",keys:{}};S.gs.token=""}S.gs.url=$("gu").value.trim();save(true);closeModal();renderPage("settings");sync(false)}};
   if($("uNew"))$("uNew").onclick=function(){userModal(-1)};
   $$("[data-uedit]",el).forEach(function(b){b.onclick=function(){userModal(+b.dataset.uedit)}});
   $("bkSave").onclick=backupJSON;
@@ -2249,5 +2318,60 @@ function renderCab(){
 })();
 
 </script>
-</body>
+
+<script id="qlive-shell">
+/* нижнее меню и плитки разделов на телефоне; данные и расчёты не трогает */
+(function(){
+  var bar=document.createElement("nav"),menu=document.createElement("div"),tab=0;bar.id="qbar";menu.id="qmenu";
+  $("app").appendChild(menu);$("app").appendChild(bar);
+  var COL=["#2E9D5B","#5B5BD6","#C9791A","#2F7BD9","#D6456B","#0E8F8A","#6B5BD6","#3F8F3A","#B4561F"];
+  var GROUPS=[["Работа",["dash","cargo","trips","bills"]],["Люди",["clients","agents","intake","issue"]],["Деньги",["cash","reports","calc","settings"]]];
+  function item(id){var r;NAV.forEach(function(g){g.items.forEach(function(x){if(x[0]===id)r=x})});return r}
+  function drawBar(){
+    var ids=["dash","cargo","issue","cash"].filter(allowed);
+    bar.innerHTML=ids.map(function(id){var x=item(id),n=$("n_"+id);
+      return '<button data-go="'+id+'" class="'+(CUR===id&&!menu.classList.contains("on")?"on":"")+'">'+ic(x[2])+x[1]+(id==="issue"&&n&&n.textContent?"<em>"+esc(n.textContent)+"</em>":"")+'</button>'}).join("")+
+      '<button data-qmenu class="'+(menu.classList.contains("on")?"on":"")+'">'+ic("dash")+'Разделы</button>';
+  }
+  function drawMenu(){
+    var k=0;
+    menu.innerHTML='<h2>Разделы</h2><div class="qboard"><div class="qseg">'+GROUPS.map(function(g,i){return '<button data-qtab="'+i+'" class="'+(i===tab?"on":"")+'">'+g[0]+'</button>'}).join("")+'</div><div class="qtiles">'+
+      GROUPS[tab][1].filter(allowed).map(function(id){var x=item(id);return '<button class="qtile" data-go="'+id+'"><span style="--c:'+COL[(tab*4+k++)%COL.length]+'">'+ic(x[2])+'</span>'+x[1]+'</button>'}).join("")+'</div></div>';
+  }
+  /* чип синхронизации в новой шапке берёт текст из бокового меню */
+  function syncChip(){var a=document.querySelector("#side .synchip"),b=document.querySelector(".page.on .qsync");if(a&&b){b.className="chip synchip qsync "+a.className.replace(/chip|synchip/g,"").trim();b.querySelector("span").textContent=a.querySelector("span").textContent}}
+  var _go=go;go=function(id){menu.classList.remove("on");_go(id);drawBar();syncChip()};
+  var _all=renderAll;renderAll=function(){_all();if(ME&&CUR){drawBar();syncChip()}};
+  document.addEventListener("click",function(e){
+    if(e.target.closest("[data-qside]")){e.stopPropagation();$("side").classList.toggle("on");return}
+    if($("side").classList.contains("on")&&!e.target.closest("#side"))$("side").classList.remove("on");
+    if(e.target.closest("[data-qmenu]")){menu.classList.toggle("on");drawMenu();drawBar();return}
+    var t=e.target.closest("[data-qtab]");if(t){tab=+t.dataset.qtab;drawMenu()}
+  },true);
+})();
+</script>
+<script id="srb-pack">
+(function(){
+  var fp=document.getElementById("filePick");if(fp&&fp.accept.indexOf(".json")<0)fp.accept+=",.json";
+  var orig=window.importFiles;
+  window.importFiles=function(files){
+    var list=Array.prototype.slice.call(files||[]);
+    if(!(list.length===1&&/\.json$/i.test(list[0].name)))return orig(files);
+    if(!can("imp"))return toast("Нет права загружать файлы");
+    var rd=new FileReader();
+    rd.onload=function(){
+      var d;try{d=JSON.parse(rd.result)}catch(e){d=null}
+      if(!d||d.srbPack!==1)return toast("Это не файл базы SRB");
+      snap("загрузка базы");var n={clients:0,cargo:0,files:0};
+      [["clients","code"],["cargo","id"],["files","name"]].forEach(function(k){
+        var have={};S[k[0]].forEach(function(x){have[String(x[k[1]])]=1});
+        (d[k[0]]||[]).forEach(function(x){if(!have[String(x[k[1]])]){add(k[0],x,true);n[k[0]]++}});
+      });
+      save();logAct("Загружена база: "+list[0].name);renderAll();go("bills");
+      toast("Добавлено накладных: "+n.cargo+", клиентов: "+n.clients,undo);
+    };
+    rd.readAsText(list[0]);
+  };
+})();
+</script></body>
 </html>
