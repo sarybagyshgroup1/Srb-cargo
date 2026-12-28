@@ -2373,5 +2373,50 @@ function renderCab(){
     rd.readAsText(list[0]);
   };
 })();
+</script><script id="srb-paid">
+(function(){
+  var read=window.readBook,imp=window.importBook;
+  if(!read||!imp)return;
+  var OK="Оплачено (зелёная отметка в файле)",ASK="Цветная отметка в файле — уточнить";
+  function kind(c){
+    var s=c&&c.s;if(!s||s.patternType!=="solid"||!s.fgColor||!s.fgColor.rgb)return "";
+    var x=String(s.fgColor.rgb).slice(-6),r=parseInt(x.slice(0,2),16)/255,g=parseInt(x.slice(2,4),16)/255,b=parseInt(x.slice(4,6),16)/255;
+    var mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);if(!(d>=0.08))return "";
+    var h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;
+    return h>=70&&h<165?"g":"o";
+  }
+  window.readBook=function(buf,name){
+    var wb=read(buf,name);
+    if(!/\.(csv|tsv|txt)$/i.test(name||""))try{wb.__st=XLSX.read(new Uint8Array(buf),{type:"array",cellStyles:true})}catch(e){}
+    return wb;
+  };
+  window.importBook=function(wb,name){
+    var rep=imp(wb,name),st=wb.__st;if(!st)return rep;
+    var byWb={};S.cargo.forEach(function(c){byWb[String(c.wb).trim().toUpperCase()]=c});
+    var paid=0,ask=0;
+    st.SheetNames.forEach(function(nm){
+      var ws=st.Sheets[nm];if(!ws||!ws["!ref"])return;
+      var R=XLSX.utils.decode_range(ws["!ref"]);
+      for(var r=R.s.r;r<=R.e.r;r++){
+        var hit=null,g=0,o=0;
+        for(var k=R.s.c;k<=Math.min(R.e.c,30);k++){
+          var cell=ws[XLSX.utils.encode_cell({r:r,c:k})];if(!cell)continue;
+          if(!hit&&typeof cell.v==="string")hit=byWb[cell.v.trim().toUpperCase()]||null;
+          var t=kind(cell);if(t==="g")g++;else if(t==="o")o++;
+        }
+        // одна-две цветные ячейки — это выделение колонки, а не отметка строки
+        var mark=g>=5?OK:o>=5?ASK:"";
+        if(!hit||!mark)continue;
+        if(mark===OK)paid++;else ask++;
+        var note=String(hit.note||"");
+        if(note.indexOf(mark)<0){hit.note=note?note+" | "+mark:mark;stamp(hit,["note"])}
+      }
+    });
+    if(paid)rep.info.push("Отмечены оплаченными по цвету: "+paid);
+    if(ask)rep.info.push("Другой цвет, проверьте: "+ask);
+    rep.paid=paid;rep.ask=ask;
+    return rep;
+  };
+})();
 </script></body>
 </html>
